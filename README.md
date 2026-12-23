@@ -2,7 +2,7 @@
 
 Official Antigravity plugin and remote Model Context Protocol (MCP) integration for **[Lulmar](https://lulmar.com)** (operated by **Resumed, Inc.**).
 
-Save money on direct hotel bookings across 6 major hotel chains (**Marriott Bonvoy**, **ALL - Accor**, **Hilton Honors**, **World of Hyatt**, **IHG One Rewards**, and **Shangri-La Circle**) while keeping your official loyalty perks—combining verified lower-rate discovery, live multi-channel audits, 24-hour post-booking watches, claim packets, and 5 interactive SEP-1865 MCP Apps.
+Save money on direct hotel bookings across 11 global hotel chains (**Marriott Bonvoy**, **ALL - Accor**, **Hilton Honors**, **World of Hyatt**, **IHG One Rewards**, **Shangri-La Circle**, **Choice Privileges**, **Best Western Rewards (BWH)**, **Mandarin Oriental**, **Kempinski**, and **Wyndham Rewards**) while keeping your official loyalty perks—combining verified lower-rate discovery, live multi-channel audits, 24-hour post-booking watches, claim packets, and 5 interactive SEP-1865 MCP Apps.
 
 - **Remote MCP Endpoint (`streamable-http`)**: `https://agents.lulmar.com/mcp`
 - **Protocol Support**: MCP `2026-07-28` (stateless core + Apps, Tasks, Events, Skills) with `2025-11-25` compatibility
@@ -31,8 +31,8 @@ Antigravity discovers `~/.gemini/config/plugins/lulmar/` automatically without a
 
 - **Remote MCP Server (`lulmar_lulmar`)**: Connects to `https://agents.lulmar.com/mcp` with 5 interactive SEP-1865 MCP Apps, including Antigravity's **Lulmar BRG Deals** side pane and **Lulmar BRG Explorer** sidebar entrypoints.
 - **3 Progressive Skills**:
-  - `lulmar-find-and-audit` — Zero-scrape verified deal discovery, live city scans, 6-chain policy/quote evaluation, and zero-cache pre-booking verification.
-  - `lulmar-browser-booking-and-claim` — Direct hotel booking and 6-chain Best Rate Guarantee claim pre-filling inside Antigravity's visible `browser` subagent with strict sign-in, payment, CAPTCHA, and submit takeover gates.
+  - `lulmar-find-and-audit` — Zero-scrape verified deal discovery, live city scans, 11-chain policy/quote evaluation, and zero-cache pre-booking verification.
+  - `lulmar-browser-booking-and-claim` — Direct hotel booking and multi-chain Best Rate Guarantee claim pre-filling inside Antigravity's visible `browser` subagent with strict sign-in, payment, CAPTCHA, and submit takeover gates.
   - `lulmar-watch-and-track` — Encrypted reservation verification, 24-hour server-side price watches, and automated claim tracking.
 - **Always-On Safety Rules (`rules/AGENTS.md`)**: Enforces explicit `pre_tax` vs `all_in` price basis, zero-scrape-first tool ordering, credential/PII isolation, and mandatory human takeover before login, payment, CAPTCHA, and final claim Submit.
 
@@ -81,11 +81,11 @@ Optionally copy [`cursor/rules/lulmar-brg.mdc`](./cursor/rules/lulmar-brg.mdc) i
 
 - **19 Consumer Tools**:
   - **Discovery & Catalog ($0 scrape cost)**: `list_verified_brg_deals`, `scan_destination_brg`, `search_hotels`, `get_hotel_detail`
-  - **6-Chain Policy & Quote Math**: `get_brg_policy`, `evaluate_brg_quote`
+  - **11-Chain Policy & Quote Math**: `get_brg_policy`, `evaluate_brg_quote`
   - **Live Verification & Pre-Booking**: `check_hotel_brg` (supports `mode="prebook"`, `forceFresh=true`, `taskMode=true`), `get_run_status`
-  - **Reservations & 24h Watches**: `verify_marriott_order` (all 6 chains), `watch_booking`, `list_watches`, `tick_watch`, `cancel_watch`
+  - **Reservations & 24h Watches**: `verify_marriott_order`, `watch_booking`, `list_watches`, `tick_watch`, `cancel_watch`
   - **Profile, Claims & Optional Cloud Browser**: `get_guest_profile`, `update_guest_profile`, `prepare_claim_packet`, `get_claim_status`, `resolve_claim`, `manage_browser_session`
-- **5 Interactive MCP Apps (`ui://lulmar/*.html`)**: BRG Audit Workbench, Verified BRG Explorer, Hotel Profile & Rooms, Watch & Claims Console, and 6-Chain Policy Explorer.
+- **5 Interactive MCP Apps (`ui://lulmar/*.html`)**: BRG Audit Workbench, Verified BRG Explorer, Hotel Profile & Rooms, Watch & Claims Console, and Multi-Chain Policy Explorer.
 - **SEP-2663 Tasks & SEP-3415 Events**: Asynchronous `taskMode`, `events/stream`, `events/poll`, and HMAC-SHA256 signed Standard Webhooks (`events/subscribe`).
 - **Privacy & Safety**: Confirmation numbers and guest PII are encrypted at rest (AES-256-GCM), untrusted third-party HTML is stripped from tool outputs, and booking payment, CAPTCHA, and claim submission always require explicit human confirmation.
 

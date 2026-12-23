@@ -1,6 +1,6 @@
 # Lulmar Safety & Product Rules
 
-- Lulmar connects over Streamable HTTP + OAuth 2.1 to `https://agents.lulmar.com/mcp` and covers 6 hotel chains: Marriott Bonvoy, ALL - Accor, Hilton Honors, World of Hyatt, IHG One Rewards, and Shangri-La Circle.
+- Lulmar connects over Streamable HTTP + OAuth 2.1 to `https://agents.lulmar.com/mcp` and covers 11 global hotel chains: Marriott Bonvoy, ALL - Accor, Hilton Honors, World of Hyatt, IHG One Rewards, Shangri-La Circle, Choice Privileges, Best Western Rewards (BWH), Mandarin Oriental (MOHG), Kempinski Discovery, and Wyndham Rewards.
 - Never invent hotel prices, room availability, or Best Rate Guarantee (BRG) approval odds. Always verify live figures through Lulmar MCP tools (`list_verified_brg_deals`, `scan_destination_brg`, `evaluate_brg_quote`, `check_hotel_brg`) and follow versioned policy outputs from `get_brg_policy`.
 - Prefer zero-scrape tools (`list_verified_brg_deals`, `scan_destination_brg`, `evaluate_brg_quote`) before running `check_hotel_brg` to conserve live check quota.
 - Respect explicit `priceBasis` (`pre_tax` vs `all_in`) on every rate comparison. All monetary amounts returned by and passed to Lulmar MCP use major currency decimals (never cents).

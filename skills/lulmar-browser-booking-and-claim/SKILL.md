@@ -2,10 +2,10 @@
 name: lulmar-browser-booking-and-claim
 description: >-
   Execute end-to-end direct hotel booking and Best Rate Guarantee claim
-  pre-filling inside Antigravity's built-in browser subagent across Marriott,
-  Accor, Hilton, Hyatt, IHG, and Shangri-La with strict login, payment,
-  CAPTCHA, and submit takeover gates. Use when the user wants to book a verified
-  hotel deal or fill a chain's claim form.
+  pre-filling inside Antigravity's built-in browser subagent across all 11
+  Lulmar hotel chains with strict login, payment, CAPTCHA, and submit takeover
+  gates. Use when the user wants to book a verified hotel deal or fill a chain's
+  claim form.
 ---
 
 # Lulmar Browser Booking & Claim Pre-Fill
@@ -16,7 +16,7 @@ See [chain-claim-portals.md](./references/chain-claim-portals.md) for per-chain 
 
 ## 1. Verify Guest Profile First
 
-- Call `get_guest_profile()` to inspect saved traveler details, loyalty numbers (`bonvoyNumber`, `accorNumber`, `hiltonNumber`, `hyattNumber`, `ihgNumber`, `shangrilaCircleNumber`), and readiness flags (`missingForMarriottBooking`, `missingForBrgClaim`).
+- Call `get_guest_profile()` to inspect saved traveler details, loyalty numbers, and readiness flags (`missingForMarriottBooking`, `missingForBrgClaim`).
 - Confirm `legalFirstName` and `legalLastName` exactly match the Latin-alphabet spelling on the traveler's hotel loyalty account and reservation confirmation. Ask only for missing or mismatched fields, then save via `update_guest_profile(...)`.
 
 ## 2. Run Zero-Cache Pre-Book Verification
@@ -40,16 +40,16 @@ Delegate live browser interaction to Antigravity's built-in `browser` subagent (
 
 ## 4. Sync the Reservation Back to Lulmar
 
-- After confirmation loads, call `verify_marriott_order` (supports all 6 chains via `propertySlug` or `marshaCode`) with `confirmationNumber`, `runPublicId`, `bookedRoomName`, `currency`, `cancellationPolicy`, and the chain-appropriate totals (`bookedRoomPreTax`, `mandatoryFeesTotal`, `bookedAllInTotal`).
+- After confirmation loads, call `verify_marriott_order` (works across all supported chains via `propertySlug` or `marshaCode`) with `confirmationNumber`, `runPublicId`, `bookedRoomName`, `currency`, `cancellationPolicy`, and the chain-appropriate totals (`bookedRoomPreTax`, `mandatoryFeesTotal`, `bookedAllInTotal`).
 - If `brgSpreadWarning` is present, do not file a weak claim—switch to `lulmar-watch-and-track` and arm `watch_booking` for 24-hour price drops.
 
 ## 5. Prepare & Pre-Fill the Claim Form
 
 - Call `prepare_claim_packet(runPublicId, reservationPublicId, rewardChoice?, submitMode?)` (`submitMode` defaults to `"prefill_only"` with `stopBeforeSubmit: true`; pass `redactPii: true` if the user wants to keep PII out of chat and open `handoffUrl` directly on `lulmar.com`).
-- Open `browserFillPlan.portalUrl` in the `browser` subagent and populate the returned chain form fields (`fornovaForm`, `accorForm`, `hiltonForm`, `hyattForm`, `ihgForm`, or `shangrilaForm`) following [chain-claim-portals.md](./references/chain-claim-portals.md).
+- Open `browserFillPlan.portalUrl` in the `browser` subagent and populate the returned chain form fields (`fornovaForm`, `accorForm`, `hiltonForm`, `hyattForm`, `ihgForm`, `shangrilaForm`, or the chain's `browserFillPlan` payload) following [chain-claim-portals.md](./references/chain-claim-portals.md).
 - **Mandatory human Submit & anti-CAPTCHA rule**: Pause right before final Submit, summarize the filled fields, and let the traveler verify and click **Submit** (and complete any Cloudflare Turnstile, Kasada, or CAPTCHA challenge directly). Never attempt to solve or bypass any anti-bot gate.
 
 ## 6. Record the Submitted Claim Receipt
 
-- Immediately after the confirmation screen appears, capture the chain receipt/case ID (for Marriott: the 24-hex `fornovaClaimId`; for Accor/Hilton/Hyatt/IHG/Shangri-La: `chainClaimNumber` / confirmation text) and call `resolve_claim(claimPublicId, targetStatus="submitted", fornovaClaimId/chainClaimNumber, rawSubmissionResponse?, executionChannel="personal_agent")`.
+- Immediately after the confirmation screen appears, capture the chain receipt/case ID (for Marriott: the 24-hex `fornovaClaimId`; for other chains: `chainClaimNumber` / confirmation text) and call `resolve_claim(claimPublicId, targetStatus="submitted", fornovaClaimId/chainClaimNumber, rawSubmissionResponse?, executionChannel="personal_agent")`.
 - Lulmar's backend polls automatically and emails updates from `updates@mail.lulmar.com`—never ask the user to manually re-check the portal.

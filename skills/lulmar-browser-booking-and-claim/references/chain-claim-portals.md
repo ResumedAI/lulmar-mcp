@@ -1,4 +1,4 @@
-# 6-Chain Claim Portals & Form Reference
+# Multi-Chain Claim Portals & Form Reference
 
 Always rely on the live `browserFillPlan`, `submissionPolicy`, and chain form object returned by `prepare_claim_packet` (and `get_brg_policy` for current terms). This reference summarizes portal mechanics for Antigravity's `browser` subagent.
 
@@ -34,6 +34,6 @@ Always rely on the live `browserFillPlan`, `submissionPolicy`, and chain form ob
   - Protected by strict Kasada anti-bot checks—open in the visible browser and pause immediately if any verification challenge appears. Never attempt to bypass it.
   - Fill guest details, World of Hyatt number, confirmation number, stay dates, competing URL, lower rate, reward choice (`20%` discount vs `5,000` points), and comments from `browserFillPlan`. Pause before Submit and record `chainClaimNumber`.
 
-## IHG One Rewards (`ihgForm`) & Shangri-La Circle (`shangrilaForm`)
+## IHG, Shangri-La, Choice, BWH, Mandarin Oriental, Kempinski & Wyndham
 
-- Use the exact `browserFillPlan.portalUrl` and field map returned by `prepare_claim_packet`, respect `submissionPolicy` room/window limits, pause before final Submit or any CAPTCHA, and pass the confirmation reference to `resolve_claim(..., chainClaimNumber=...)`.
+- Follow the exact `browserFillPlan.portalUrl`, field map, attachment rules, and `submissionPolicy` room/window limits returned by `prepare_claim_packet`, pause before final Submit or any CAPTCHA/anti-bot check, and record the confirmation reference with `resolve_claim(..., chainClaimNumber=...)`.

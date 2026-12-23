@@ -3,17 +3,18 @@ name: lulmar-watch-and-track
 description: >-
   Verify already-booked hotel reservations, arm 24-hour post-booking price
   watches, trigger live re-checks, and track Best Rate Guarantee claim status
-  via Lulmar MCP. Use when the user already has a hotel booking, wants to watch
-  for price drops for 24 hours, or wants to check or update an active claim.
+  via Lulmar MCP across all 11 supported chains. Use when the user already has a
+  hotel booking, wants to watch for price drops for 24 hours, or wants to check
+  or update an active claim.
 ---
 
 # Lulmar Post-Booking Watch & Claim Tracking
 
-Use this skill when the user already booked a direct hotel stay across Marriott, Accor, Hilton, Hyatt, IHG, or Shangri-La and wants to verify it, monitor prices for 24 hours, or check claim outcomes.
+Use this skill when the user already booked a direct hotel stay across any of Lulmar's 11 supported chains (Marriott, Accor, Hilton, Hyatt, IHG, Shangri-La, Choice, BWH, Mandarin Oriental, Kempinski, Wyndham) and wants to verify it, monitor prices for 24 hours, or check claim outcomes.
 
 ## 1. Sync & Verify an Existing Booking
 
-- Call `verify_marriott_order` (works across all 6 chains via `propertySlug` or `marshaCode`, or by passing `rawEmailBody` from a forwarded confirmation email).
+- Call `verify_marriott_order` (works across all supported chains via `propertySlug` or `marshaCode`, or by passing `rawEmailBody` from a forwarded confirmation email).
 - For `pre_tax` chains, pass `bookedRoomPreTax` (room subtotal before taxes and mandatory resort/destination fees) plus `mandatoryFeesTotal` and `bookedAllInTotal` if present; for `all_in` chains (such as Accor and IHG), pass `bookedAllInTotal`.
 - Lulmar blocks `*@wechat.user` placeholder emails and encrypts confirmation numbers & guest PII with AES-256-GCM. Never echo plaintext confirmation numbers once masked (`****XXXX`).
 
