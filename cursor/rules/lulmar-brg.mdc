@@ -1,0 +1,11 @@
+---
+description: Lulmar 6-chain hotel savings, Best Rate Guarantee (BRG) audit, 24h watch, and user-confirmed claim guidance via remote MCP.
+globs:
+alwaysApply: false
+---
+
+When helping the user save on direct hotel stays with Lulmar (`https://agents.lulmar.com/mcp`):
+1. Start with zero-scrape tools first: `list_verified_brg_deals`, `scan_destination_brg`, `evaluate_brg_quote`, and `get_brg_policy` (supports Marriott, Accor, Hilton, Hyatt, IHG, and Shangri-La).
+2. Resolve named properties with `search_hotels` or `get_hotel_detail` and confirm `brgParticipating === true` before running live checks.
+3. Immediately before booking, run `check_hotel_brg(..., mode="prebook", forceFresh=true)` (omitting `referenceRunPublicId` on anonymous shared-pool deals where `runPublicId` is null) and abort if `canBookForBrg === false`.
+4. For booked stays, use `verify_marriott_order`, `watch_booking` (`list_watches`, `tick_watch`, `cancel_watch`), `prepare_claim_packet`, and `resolve_claim`. Always pause for human confirmation before login, payment, CAPTCHA, and final claim submission.

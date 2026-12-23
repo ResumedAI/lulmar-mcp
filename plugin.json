@@ -1,0 +1,34 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lulmar",
+  "displayName": "Lulmar",
+  "version": "2.4.0",
+  "description": "Save on direct hotel stays across Marriott, Accor, Hilton, Hyatt, IHG, and Shangri-La with live rate audits, 24h price watches, and BRG claim help.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Find refundable hotels in Tokyo or Osaka next month where direct booking can save money with a lower public rate",
+    "Compare Best Rate Guarantee rules, claim windows, and rewards across Marriott, Accor, Hilton, Hyatt, IHG, and Shangri-La",
+    "Verify my new hotel booking, check for lower public rates, and arm a 24-hour price watch or pre-fill the claim form"
+  ],
+  "author": {
+    "name": "Resumed, Inc.",
+    "email": "support@lulmar.com",
+    "url": "https://lulmar.com"
+  },
+  "homepage": "https://lulmar.com/agents/antigravity",
+  "repository": "https://github.com/ResumedAI/lulmar-mcp",
+  "license": "MIT",
+  "keywords": [
+    "hotel",
+    "travel",
+    "best-rate-guarantee",
+    "brg",
+    "marriott",
+    "accor",
+    "hilton",
+    "hyatt",
+    "ihg",
+    "shangri-la",
+    "price-watch"
+  ]
+}

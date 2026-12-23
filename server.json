@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.lulmar/lulmar",
+  "title": "Lulmar",
+  "description": "Save on direct hotel stays across 6 chains with live Best Rate Guarantee audits, 24h price watches, claim packets, and interactive MCP Apps.",
+  "version": "2.4.0",
+  "websiteUrl": "https://lulmar.com",
+  "icons": [
+    {
+      "src": "https://lulmar.com/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://lulmar.com/brand-mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "light"
+    },
+    {
+      "src": "https://lulmar.com/brand-mark-dark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"],
+      "theme": "dark"
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agents.lulmar.com/mcp"
+    }
+  ]
+}
